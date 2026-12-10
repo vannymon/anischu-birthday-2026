@@ -92,6 +92,16 @@ pre {
 .frost   { color: #f28f8f; }
 .cake    { color: #c9a57f; }
 .letter  { color: var(--c1); }
+.psst    { color: #c9a57f; }
+.copyright {
+  width: 0;
+  min-width: 100%;
+  margin: 8px 0 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 9px;
+  color: #c9a57f;
+  text-align: center;
+}
 .filling { color: #f28f8f; }
 .base    { color: #c9a57f; }
 .cursor  { animation: blink 1s steps(1) infinite; }
@@ -129,6 +139,7 @@ pre {
   <pre id="top" class="locked"></pre>
   <pre id="cake"></pre>
   <p class="disclaimer">Disclaimer: This website was made with AI. If you are uncomfortable, I apologise and will opt out of creating with AI for any of my future gifts to you. However, the full write up comes from deep inside Van's heart. &lt;3</p>
+  <p class="copyright">© 2026 Vanessa Ong</p>
 </div>
 
 <script>
@@ -178,17 +189,20 @@ function wrap(text, width) {
 // Build the letter as fixed-width cake rows
 const rows = [];
 const rowLen = [];
-function addRow(text) {
+const rowCls = [];
+function addRow(text, cls) {
   const content = text.length ? ' ' + text : '';
   rows.push(content.padEnd(IW, ' '));
   rowLen.push(content.length);
+  rowCls.push(cls || 'letter');
 }
 addRow('');                                   // top padding inside cake
 letterParas.forEach((p, i) => {
   if (i > 0) addRow('');                      // blank line between paragraphs
   wrap(p, TW - 1).forEach(line => addRow(line));
 });
-addRow('');                                   // bottom padding inside cake
+addRow('');
+addRow('(psst... scroll up to blow your candles)', 'psst');                                   // bottom padding inside cake
 
 // Candle positions across the cake width
 const candleAt = {};
@@ -241,7 +255,7 @@ function cakeHTML() {
     } else {
       inner = esc(' '.repeat(IW));
     }
-    out.push('<span class="cake">|</span><span class="letter">' + inner + '</span><span class="cake">|</span>');
+    out.push('<span class="cake">|</span><span class="' + rowCls[i] + '">' + inner + '</span><span class="cake">|</span>');
   }
 
   out.push('<span class="filling">+' + '-'.repeat(IW) + '+</span>');
